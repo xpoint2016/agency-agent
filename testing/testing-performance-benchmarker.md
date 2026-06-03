@@ -86,11 +86,13 @@ export const options = {
 
 export default function () {
   const baseUrl = __ENV.BASE_URL || 'http://localhost:3000';
+  const testEmail = __ENV.TEST_USER_EMAIL || 'test@example.com';
+  const testPassword = __ENV.TEST_USER_PASSWORD;
   
   // Test critical user journey
   const loginResponse = http.post(`${baseUrl}/api/auth/login`, {
-    email: 'test@example.com',
-    password: 'password123'
+    email: testEmail,
+    password: testPassword
   });
   
   check(loginResponse, {
@@ -149,6 +151,8 @@ function generateHTMLReport(data) {
   `;
 }
 ```
+
+Set `TEST_USER_PASSWORD` in the environment before running this example. Do not commit real test credentials into the repository.
 
 ## 🔄 Your Workflow Process
 

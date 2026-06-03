@@ -50,8 +50,8 @@ description: Threat modeling, secure code review, security architecture
 After:
 ```yaml
 ---
-name: 安全工程师
-description: 威胁建模、安全代码审查与应用安全架构专家
+name: Security Engineer
+description: Threat modeling, secure code review, and application security architecture specialist
 ---
 ```
 

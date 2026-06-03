@@ -66,6 +66,8 @@ import { performance } from 'perf_hooks';
 describe('User API Comprehensive Testing', () => {
   let authToken: string;
   let baseURL = process.env.API_BASE_URL;
+  const testUserEmail = process.env.TEST_USER_EMAIL || 'test@example.com';
+  const testUserPassword = process.env.TEST_USER_PASSWORD;
 
   beforeAll(async () => {
     // Authenticate and get token
@@ -73,8 +75,8 @@ describe('User API Comprehensive Testing', () => {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
-        email: 'test@example.com',
-        password: 'secure_password'
+        email: testUserEmail,
+        password: testUserPassword
       })
     });
     const data = await response.json();
@@ -193,6 +195,8 @@ describe('User API Comprehensive Testing', () => {
   });
 });
 ```
+
+Set `TEST_USER_PASSWORD` in your environment or test runner secrets. Avoid storing even non-production credentials directly in docs or example code.
 
 ## 🔄 Your Workflow Process
 
